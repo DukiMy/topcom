@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# Install dependencies:
+#   sudo apt install boxes
+#   sudo apt install wl-clipboard
+# 
+# Available Styles in "/etc/boxes/boxes-config":
+
+style="${1:-peek}"
+name="${2:-Durim Miziraj}"
+persnumber="${3:-19851202-XXXX}"
+width="${4:-73}"
+
+if [[ "$1" = "help" ]]; then
+  cat << EOF 
+SYNOPSIS
+    topcom | topcom help | topcom <style> <name> <id number> <width>
+
+DESCRIPTION
+    A tool that sets a text-based graphic to the wl-clipboard.
+
+OPTIONS
+    <style>
+        ada-box     ada-cmt     bear        boxquote
+        boy         c           c-cmt       c-cmt2
+        caml        capgirl     cat         cc
+        columns     cowsay      diamonds    dog
+        f90-box     f90-cmt     face        fence
+        girl        headline    html        html-cmt
+        ian_jones   important   important2  important3
+        java-cmt    javadoc     jstone      lisp-cmt
+        mouse       normand     nuke        parchment
+        peek        pound-cmt   right       santa
+        scroll      scroll-akn  shell       simple
+        spring      stark1      stark2      stone
+        sunset      tex-box     tex-cmt     tux
+        twisted     underline   unicornsay  unicornthink
+        vim-box     vim-cmt     weave       whirly
+        xes		
+
+       
+    help
+        Display this message.
+EOF
+fi
+
+cat << EOF | boxes -d $style -s $width -p h$width | wl-copy
+Laboration:   Uppgift 8. Grafisk utvecklingmiljö SR
+Datum:        $(date)
+Namn:         $name
+Personnummer: $persnumber
+EOF
+
